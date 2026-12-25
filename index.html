@@ -102,8 +102,8 @@
       gap: 4px;
       color: #333;
       transition: all 0.3s ease;
-      opacity: 0;
-      transform: scale(0);
+      opacity: 1;
+      transform: scale(1);
     }
     .f-btn.active {
       background: var(--yellow);
@@ -349,6 +349,7 @@
 </head>
 <body id="main-body">
   <header id="main-header">
+    <nav class="nav-flags" id="flag-box"></nav>
     <div class="logo-box">
       <div class="globe-wrap">
         <div id="globe-container">
@@ -358,8 +359,8 @@
           </div>
         </div>
       </div>
+    <img src="logo.jpg" alt="BridgeMindGames">
     </div>
-    <nav class="nav-flags" id="flag-box"></nav>
     <div class="country-title">
       <span id="current-country-text">BridgeMind Games - Global Language Learning System</span>
     </div>
@@ -383,8 +384,8 @@
 
     <!-- GALERÍA: fotos 1, 2, 3 fijas — foto 4 dinámica por idioma -->
     <div class="gallery" id="gallery">
-      <img src="1.jpg" alt="Imagen 1" data-index="0">
-      <img src="2.jpg" alt="Imagen 2" data-index="1">
+      <img src="1.jpeg" alt="Imagen 1" data-index="0">
+      <img src="2.jpeg" alt="Imagen 2" data-index="1">
       <img src="3.jpg" alt="Imagen 3" data-index="2">
       <img src="esbr.jpg" alt="Imagen 4" data-index="3" id="foto-4">
     </div>
@@ -826,7 +827,7 @@
     setTimeout(() => {
       const container = document.getElementById('globe-container');
       if (container) {
-        container.innerHTML = `<img src="8qwFLJr.jpeg" style="width:80px;height:80px;border-radius:50%;object-fit:cover;box-shadow:0 4px 15px rgba(0,0,0,0.4);" alt="BridgeMind">`;
+        container.innerHTML = `<img src="bmg.jpg" style="width:80px;height:80px;border-radius:50%;object-fit:cover;box-shadow:0 4px 15px rgba(0,0,0,0.4);" alt="BridgeMind">`;
       }
     }, 5500);
   }
@@ -855,10 +856,8 @@
 
     const btns = box.querySelectorAll('.f-btn');
     btns.forEach((btn, i) => {
-      setTimeout(() => {
-        btn.classList.add('show-flag');
-        playNote(musicalScale[i % musicalScale.length]);
-      }, 5600 + i * 160);
+      btn.classList.add('show-flag');
+      setTimeout(() => playNote(musicalScale[i % musicalScale.length]), i * 160);
     });
   }
 
@@ -922,6 +921,24 @@
     document.querySelectorAll('.f-btn').forEach(b => b.classList.remove('active'));
     const active = document.getElementById('flag-' + lang);
     if (active) active.classList.add('active');
+
+    if (lang === 'it') {
+      document.getElementById('current-country-text').textContent = 'BridgeMind Games - Sistema globale di apprendimento delle lingue';
+      document.getElementById('modal-img-desc').textContent = 'BridgeMind Games - Sistema di apprendimento delle lingue attraverso il Bridge, potenziato dall’IA.';
+      const country = document.getElementById('country-select');
+      const countryNames = ['Seleziona il tuo paese','Spagna','Stati Uniti','Francia','Germania','Italia','Giappone','Cina','Emirati Arabi','Russia','Portogallo','India','Altro paese'];
+      [...country.options].forEach((option, i) => { if (countryNames[i]) option.textContent = countryNames[i]; });
+      const other = document.getElementById('other-country');
+      if (other) other.placeholder = 'Specifica il tuo paese';
+      const msg = document.querySelector('#contact-form textarea[name="mensaje"]');
+      if (msg) msg.placeholder = 'Raccontaci il tuo interesse per BridgeMind Games...';
+      const chat = document.querySelector('#chat-messages > div:first-child div');
+      if (chat) chat.textContent = 'Ciao, sono l’assistente di BridgeMind Games. Come posso aiutarti?';
+      const chatInput = document.getElementById('chat-input');
+      if (chatInput) chatInput.placeholder = 'Fai una domanda su BridgeMind...';
+      const chatFooter = document.querySelector('#chatbot-container > div:last-child');
+      if (chatFooter) chatFooter.innerHTML = 'Hai una domanda complessa? <a href="#" onclick="toggleForm(); toggleChatbot();" style="color:var(--blue);font-weight:bold;">Contattaci direttamente</a>';
+    }
 
     setupDaySelector();
   }
