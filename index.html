@@ -924,6 +924,24 @@
     const active = document.getElementById('flag-' + lang);
     if (active) active.classList.add('active');
 
+    if (lang === 'it') {
+      document.getElementById('current-country-text').textContent = 'BridgeMind Games - Sistema globale di apprendimento delle lingue';
+      document.getElementById('modal-img-desc').textContent = 'BridgeMind Games - Sistema di apprendimento delle lingue attraverso il Bridge, potenziato dall’IA.';
+      const country = document.getElementById('country-select');
+      const countryNames = ['Seleziona il tuo paese','Spagna','Stati Uniti','Francia','Germania','Italia','Giappone','Cina','Emirati Arabi','Russia','Portogallo','India','Altro paese'];
+      [...country.options].forEach((option, i) => { if (countryNames[i]) option.textContent = countryNames[i]; });
+      const other = document.getElementById('other-country');
+      if (other) other.placeholder = 'Specifica il tuo paese';
+      const msg = document.querySelector('#contact-form textarea[name="mensaje"]');
+      if (msg) msg.placeholder = 'Raccontaci il tuo interesse per BridgeMind Games...';
+      const chat = document.querySelector('#chat-messages > div:first-child div');
+      if (chat) chat.textContent = 'Ciao, sono l’assistente di BridgeMind Games. Come posso aiutarti?';
+      const chatInput = document.getElementById('chat-input');
+      if (chatInput) chatInput.placeholder = 'Fai una domanda su BridgeMind...';
+      const chatFooter = document.querySelector('#chatbot-container > div:last-child');
+      if (chatFooter) chatFooter.innerHTML = 'Hai una domanda complessa? <a href="#" onclick="toggleForm(); toggleChatbot();" style="color:var(--blue);font-weight:bold;">Contattaci direttamente</a>';
+    }
+
     setupDaySelector();
   }
 
