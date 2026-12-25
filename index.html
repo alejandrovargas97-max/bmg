@@ -102,8 +102,8 @@
       gap: 4px;
       color: #333;
       transition: all 0.3s ease;
-      opacity: 0;
-      transform: scale(0);
+      opacity: 1;
+      transform: scale(1);
     }
     .f-btn.active {
       background: var(--yellow);
@@ -349,6 +349,7 @@
 </head>
 <body id="main-body">
   <header id="main-header">
+    <nav class="nav-flags" id="flag-box"></nav>
     <div class="logo-box">
       <div class="globe-wrap">
         <div id="globe-container">
@@ -360,7 +361,6 @@
       </div>
     <img src="logo.jpg" alt="BridgeMindGames">
     </div>
-    <nav class="nav-flags" id="flag-box"></nav>
     <div class="country-title">
       <span id="current-country-text">BridgeMind Games - Global Language Learning System</span>
     </div>
@@ -856,10 +856,8 @@
 
     const btns = box.querySelectorAll('.f-btn');
     btns.forEach((btn, i) => {
-      setTimeout(() => {
-        btn.classList.add('show-flag');
-        playNote(musicalScale[i % musicalScale.length]);
-      }, 5600 + i * 160);
+      btn.classList.add('show-flag');
+      setTimeout(() => playNote(musicalScale[i % musicalScale.length]), i * 160);
     });
   }
 
