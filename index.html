@@ -532,13 +532,13 @@
   <button class="chatbot-btn" onclick="toggleChatbot()">💬</button>
   <div id="chatbot-container">
     <div style="background: var(--blue); color: white; padding: 12px; display: flex; justify-content: space-between; align-items: center;">
-      <div><strong>🤖 BridgeMind Assistant</strong><div style="font-size:0.75rem; opacity:0.9;">24/7 IA Multilingüe</div></div>
+      <div><strong>🤖 BridgeMind Assistant</strong><div style="font-size:0.75rem; opacity:0.9;">Asistente informativo · respuestas básicas</div></div>
       <button onclick="toggleChatbot()" style="background:none; border:none; color:white; font-size:18px; cursor:pointer;">×</button>
     </div>
     <div id="chat-messages" style="height:320px; overflow-y:auto; padding:12px; background:#f9f9f9;">
       <div style="text-align:left; margin-bottom:10px;">
         <div style="display:inline-block; background:#e9e9e9; color:black; padding:10px 14px; border-radius:15px; max-width:82%; font-size:0.9rem;">
-          Hola, soy el asistente de BridgeMind Games. ¿En qué puedo ayudarte?
+          Hola. Soy el asistente informativo de BridgeMind Games. Puedo orientar sobre Bridge, aprendizaje de idiomas y contacto. Para consultas específicas, utiliza el formulario.
         </div>
       </div>
     </div>
@@ -1073,8 +1073,14 @@
     addHidden('idioma_destino', 'es');
     fetch("https://script.google.com/macros/s/AKfycbzEDDFBgsQcEMSSjfwNTPrWkPdcYmV9IBSDr7ysvfNdCA4tV14ItzuK0G6glm0N1bqyww/exec",
       { method:"POST", body: new FormData(this), mode:"no-cors" })
-      .then(() => { status.innerText = d.fOk; status.style.color = 'green'; this.reset(); document.getElementById('other-country-container').style.display='none'; setTimeout(()=>{ status.style.display='none'; toggleForm(); }, 3000); })
-      .catch(() => { status.innerText = d.fError; status.style.color = 'red'; });
+      .then(() => {
+        status.innerText = 'Solicitud transmitida. Este formulario no puede verificar automáticamente la recepción. Conserva tus datos y espera una respuesta por correo.';
+        status.style.color = '#0056b3';
+      })
+      .catch(() => {
+        status.innerText = d.fError;
+        status.style.color = 'red';
+      });
   };
 
   // ===================== CHATBOT =====================
@@ -1087,18 +1093,43 @@
     const input = document.getElementById('chat-input');
     const msg = input.value.trim();
     if (!msg) return;
+
     const msgs = document.getElementById('chat-messages');
-    msgs.innerHTML += `<div style="text-align:right;margin-bottom:10px;"><div style="display:inline-block;background:var(--blue);color:white;padding:8px 14px;border-radius:15px;max-width:82%;font-size:0.85rem;">${msg}</div></div>`;
+    const addBubble = (text, outgoing) => {
+      const row = document.createElement('div');
+      row.style.cssText = 'text-align:' + (outgoing ? 'right' : 'left') + ';margin-bottom:10px;';
+      const bubble = document.createElement('div');
+      bubble.style.cssText = 'display:inline-block;padding:8px 14px;border-radius:15px;max-width:82%;font-size:0.85rem;white-space:pre-wrap;overflow-wrap:anywhere;' +
+        (outgoing ? 'background:var(--blue);color:white;' : 'background:#e9e9e9;color:#222;');
+      bubble.textContent = text;
+      row.appendChild(bubble);
+      msgs.appendChild(row);
+    };
+
+    addBubble(msg, true);
     input.value = '';
     msgs.scrollTop = msgs.scrollHeight;
-    setTimeout(() => {
-      const complex = ['precio','costo','contrato','inversión','financiación'].some(k => msg.toLowerCase().includes(k));
-      const reply = complex
-        ? `Para preguntas detalladas, <a href="#" onclick="toggleForm();toggleChatbot();" style="color:var(--blue);font-weight:bold;">contacta directamente aquí</a>.`
-        : ['BridgeMind Games usa IA y Bridge para enseñar idiomas de forma efectiva.','Sistema 3x más efectivo que métodos tradicionales.','¿Te gustaría agendar una videollamada?'][Math.floor(Math.random()*3)];
-      msgs.innerHTML += `<div style="text-align:left;margin-bottom:10px;"><div style="display:inline-block;background:#e9e9e9;color:black;padding:8px 14px;border-radius:15px;max-width:82%;font-size:0.85rem;">${reply}</div></div>`;
+
+    const q = msg.toLocaleLowerCase();
+    let reply;
+    if (/(bridge|puente|juego de cartas|bbo)/i.test(q)) {
+      reply = 'BridgeMind integra el bridge como herramienta de juego, comunicación y aprendizaje. La plataforma contempla experiencias de bridge y práctica guiada.';
+    } else if (/(español|idioma|lengua|language|spanish)/i.test(q)) {
+      reply = 'BridgeMind combina actividades de bridge y aprendizaje de idiomas. Se puede trabajar el bridge, el español o ambos, según el programa.';
+    } else if (/(colegio|escuela|centro|institución|profesor|alumno)/i.test(q)) {
+      reply = 'BridgeMind está pensado para programas educativos y centros que quieran explorar el aprendizaje mediante juegos. Cuéntanos tu contexto en el formulario de contacto.';
+    } else if (/(precio|coste|costo|contrato|inversión|financiación|presupuesto)/i.test(q)) {
+      reply = 'No hay tarifas ni condiciones comerciales verificadas publicadas en este asistente. Utiliza “Más información” para enviar tu consulta directamente.';
+    } else if (/(contacto|correo|email|teléfono|reunión|videollamada)/i.test(q)) {
+      reply = 'Puedes utilizar el formulario “Más información” o reservar una videollamada desde el botón correspondiente.';
+    } else {
+      reply = 'Gracias por tu consulta. Este asistente ofrece orientación básica y todavía no está conectado a una IA conversacional. Para recibir una respuesta concreta, utiliza “Más información”.';
+    }
+
+    window.setTimeout(() => {
+      addBubble(reply, false);
       msgs.scrollTop = msgs.scrollHeight;
-    }, 800);
+    }, 250);
   }
 
   // ===================== HEADER SCROLL =====================
